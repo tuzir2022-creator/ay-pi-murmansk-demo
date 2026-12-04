@@ -22,6 +22,13 @@
 .cinema{--v-ease:cubic-bezier(.2,.7,.1,1)}.cinema-self-love{--c-canvas:#261e23;--c-surface:#362a30;--c-ink:#fff5ee;--c-ink-soft:#e2cbc9;--c-accent:#f0b5bf;--c-accent-ink:#321e26}.cinema-ay-pi{--c-canvas:#141d1b;--c-surface:#21312b;--c-ink:#f2f6ec;--c-ink-soft:#c2d4c8;--c-accent:#d0eaac;--c-accent-ink:#192819}.film-page{--v-canvas:var(--c-canvas);--v-ink:var(--c-ink);color:var(--c-ink);background:var(--c-canvas)}#film{color:#fff7ef;background:#1a1718}#film [data-v-stage]{height:clamp(470px,83svh,810px);min-height:0;isolation:isolate}#film .hero__back{inset:0;z-index:-3}#film picture,#film picture img{display:block;width:100%;height:100%}#film picture img{object-fit:cover;object-position:center 45%}#film .hero__col{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,13,16,.91),rgba(17,13,16,.62) 49%,rgba(17,13,16,.10));z-index:-2}#film .hero__copy{position:absolute;inset:auto auto 16% max(5%,env(safe-area-inset-left));width:min(650px,86%);max-width:86%;margin:0}#film h1{font-size:clamp(2rem,7vw,6.1rem);letter-spacing:-.06em;line-height:1.04;margin:.18em 0;max-width:11ch}#film .v-lede{font-size:clamp(.95rem,2vw,1.25rem);max-width:42ch;margin:.7rem 0 1.15rem}#film .v-label{color:#fff7ef}.film-credit{position:absolute;bottom:10px;right:14px;color:#fff;background:#150f15c9;padding:3px 8px;font-size:.75rem;z-index:2}#film .hero__back{z-index:-1}#film .hero__col{z-index:0;pointer-events:none}#film .hero__copy{z-index:1}.film-request{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:clamp(18px,6vw,88px)}.film-request__copy h2{font:500 clamp(1.7rem,4vw,3.8rem)/1.1 var(--f-display);margin:.5em 0}.film-request__copy p{max-width:42ch}.film-request .s-hero__widget{min-width:0}
 @media(max-width:700px){#film [data-v-stage]{height:clamp(418px,74svh,615px)}#film .hero__col{background:linear-gradient(0deg,#181417eb,#1814179e 58%,#18141714)}#film .hero__copy{bottom:12%}.film-request{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cinema *{scroll-behavior:auto!important}}
+</style><style>
+#contacts .s-contacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:center;gap:clamp(16px,3vw,40px);background:#293823;color:#f2f6ec}
+#contacts .s-contacts dt{color:#c2d4c8}
+#contacts .studio-map{min-width:0}
+#contacts .studio-map iframe{display:block;width:100%;height:clamp(260px,34vw,390px);border:0;border-radius:14px}
+#contacts .studio-map a{display:inline-block;margin-top:8px;color:#d0eaac;text-decoration:underline}
+@media(max-width:760px){#contacts .s-contacts{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body class="s-prod cinema cinema-ay-pi" id="top" data-wa="" data-tg="" data-max="">
 <header class="s-bar" data-s-bar>
@@ -92,10 +99,9 @@
         <div><dt>Часы</dt><dd>Уточните у студии</dd></div>
         <div><dt>Телефон</dt><dd><a href="tel:+79522988439">+7 (952) 298-84-39</a></dd></div>
       </dl>
-      <div class="s-contacts__actions">
-        <a class="s-btn" href="#widget">Выбрать занятие</a>
-        
-        
+      <div class="studio-map">
+        <iframe title="Ай Пи на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?oid=69267722595&amp;ol=biz&amp;z=16" loading="lazy" width="640" height="360" allowfullscreen></iframe>
+        <a href="https://yandex.ru/maps/org/ay_pi/69267722595/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
       </div>
     </div>
   </section>
@@ -105,3 +111,4 @@
 <script src="style.js" defer></script>
 <script>(()=>{const f=document.querySelector('#request');const{message,service,day,time}=f.elements;const status=document.querySelector('#copied');const update=()=>{message.value='Здравствуйте! Хочу записаться. Направление: '+service.value+'. '+([day.value.split('-').reverse().join('.'),time.value].filter(Boolean).join(' в ')||'')+' Подскажите, пожалуйста, расписание и стоимость.';status.textContent='';};f.addEventListener('input',update);f.addEventListener('submit',e=>e.preventDefault());document.querySelector('#copy-request').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='Текст скопирован. Откройте чат и вставьте его.';}catch{message.focus();message.select();status.textContent='Скопируйте выделенный текст.';}});update();})();</script><script src="vibe.js"></script><script>Vibe.mount(document.querySelector(".film-page"));</script></body>
 </html>
+
